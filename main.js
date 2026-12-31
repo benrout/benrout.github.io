@@ -103,3 +103,83 @@
   seen.observe(canvas);
   calm.addEventListener("change", start);
 }
+
+// GitHub counter: the year fills in day by day, and the number is the running total.
+{
+  const $ = (id) => document.getElementById(id);
+  const LIVE = "https://raw.githubusercontent.com/benrout/benrout.github.io/stats/stats.json"; // Refreshed hourly.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const format = new Intl.NumberFormat("en-GB");
+
+  const load = async (url) => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.json();
+    if (!Number.isInteger(data.total) || !data.counts.every(Number.isInteger)) throw new Error("Unexpected data");
+    return data;
+  };
+
+  const ago = (iso) => {
+    const minutes = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+    if (minutes < 2) return "Updated just now";
+    if (minutes < 60) return `Updated ${minutes} minutes ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 24) return `Updated ${hours} hour${hours > 1 ? "s" : ""} ago`;
+    return `Updated ${new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`;
+  };
+
+  const draw = ({ total, start, counts, updated }) => {
+    const first = new Date(`${start}T00:00:00Z`);
+    const offset = first.getUTCDay();
+    const weeks = Math.ceil((offset + counts.length) / 7);
+    $("days").setAttribute("viewBox", `0 0 ${weeks * 10} 70`);
+    const squares = counts.map((count, i) => {
+      const square = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      const at = offset + i;
+      square.setAttribute("x", Math.floor(at / 7) * 10 + 0.75);
+      square.setAttribute("y", (at % 7) * 10 + 0.75);
+      square.setAttribute("width", 8.5);
+      square.setAttribute("height", 8.5);
+      square.setAttribute("rx", 1.2);
+      const level = Math.min(1, Math.sqrt(count / 20)); // Busy days don't drown out ordinary ones.
+      square.style.setProperty("--s", 0.5 + level / 2);
+      square.style.setProperty("--c", level > 0.72 ? "#d6ecff" : level > 0.38 ? "#6cc0ff" : "#5f7dff");
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      const day = new Date(first.getTime() + i * 864e5);
+      title.textContent = `${count} on ${day.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}`;
+      square.append(title);
+      return square;
+    });
+    $("days").replaceChildren(...squares);
+    $("count-text").textContent = format.format(total);
+    $("fresh").textContent = ago(updated);
+
+    let shown = 0, sum = 0;
+    const show = (until) => {
+      for (; shown < until; shown++) {
+        sum += counts[shown];
+        if (counts[shown]) squares[shown].classList.add("on");
+      }
+      $("count").textContent = format.format(shown === counts.length ? total : sum);
+    };
+    if (calm.matches) return show(counts.length);
+
+    show(0);
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      const began = performance.now();
+      const step = (now) => {
+        const part = Math.min(1, Math.max(0, now - began) / 2400);
+        // Slow down at the end, so the last stretch can be read.
+        show(Math.round((1 - (1 - part) ** 2) * counts.length));
+        if (part < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    seen.observe($("year"));
+  };
+
+  // If GitHub can't be reached, use the copy saved with the site. Without either, the page's own number stays.
+  load(LIVE).catch(() => load("stats.json")).then(draw).catch(() => $("days").remove());
+}
