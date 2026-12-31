@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben Rout, AI and full-stack engineer</title>
+<meta name="description" content="Ben Rout is a lead software engineer in London who builds AI products end to end.">
+<meta property="og:title" content="Ben Rout, AI and full-stack engineer">
+<meta property="og:description" content="Lead software engineer in London, building AI products end to end.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1036">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232447f0'/%3E%3Cpath d='M7 8h18v13H15l-5 5v-5H7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#top">Ben Rout</a>
+    <div><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="wrap stage">
+    <div class="intro">
+      <h1>I build AI products end to end.</h1>
+      <p>I’m Ben, a lead software engineer in London. I build LLM-powered tools, from the Python APIs and data pipelines underneath to the interface on top.</p>
+      <p class="links"><a class="btn" href="#work">See my work</a><a href="https://www.linkedin.com/in/benadamrout">LinkedIn</a><a href="https://github.com/benrout">GitHub</a></p>
+    </div>
+
+    <section class="chat" aria-label="Demo: ask my CV">
+      <div class="bar"><b>Ask my CV</b><span>Scripted demo, no live model</span></div>
+      <div class="log" id="log" aria-live="polite">
+        <p class="q" id="q">What do you do now?</p>
+        <details class="tool"><summary id="call">search_cv</summary><code id="args">{ "topic": "current_role" }</code></details>
+        <p id="a">I’m a VP and Lead Software Engineer at JPMorgan Chase. I lead engineering on three AI-driven applications that portfolio managers use in Asset &amp; Wealth Management, and I own them from API to UI.</p>
+        <div id="extra"><ul class="tags"><li>LLM chat</li><li>Tool calling</li><li>Streaming</li><li>Data pipelines</li></ul></div>
+      </div>
+      <div class="qs" id="qs" role="group" aria-label="Choose a question"></div>
+    </section>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap" id="work">
+  <h2>Eight years in software, now leading on AI</h2>
+  <div class="jobs">
+    <article class="lead">
+      <div><h3>JPMorgan Chase</h3><p class="role">VP, Lead Software Engineer<br>2023 to now</p></div>
+      <div>
+        <p class="big">AI research and chat tools for portfolio managers.</p>
+        <ul>
+          <li>Lead engineer on three applications, from Python APIs and LLM integration through to the UI</li>
+          <li>Built chat with streaming responses and tool calling over research and trading data</li>
+          <li>Designed the Flask APIs and Airflow pipelines behind them</li>
+          <li>Hire and mentor engineers, and shape the roadmap with design and product</li>
+        </ul>
+        <p class="prize"><b>Best Use of AI/Machine Learning</b>UK Banking Tech Awards 2024. Also featured in the Financial Times.</p>
+      </div>
+    </article>
+    <article>
+      <div><h3>Babylon Health</h3><p class="role">Senior Software Engineer<br>2020 to 2023</p></div>
+      <div>
+        <p class="big">AI that turned live consultations into clinical notes.</p>
+        <ul>
+          <li>Led engineering on the product clinicians used, working from live audio in real time</li>
+          <li>Built multimodal interfaces for streaming data in a highly regulated environment</li>
+          <li>Oversaw production reliability, from monitoring and tests to the Content Security Policy</li>
+        </ul>
+      </div>
+    </article>
+    <article>
+      <div><h3>Sysdoc</h3><p class="role">Software Engineer<br>2018 to 2020</p></div>
+      <div>
+        <p class="big">Enterprise web apps in React and TypeScript.</p>
+        <ul><li>Built learning management and compliance reporting tools, from requirements to handover</li></ul>
+        <p class="prize"><b>Gold for Best Website</b>UK Digital Experience Awards 2019, for the company site I led.</p>
+      </div>
+    </article>
+  </div>
+  <p class="before">Before software I was a mechanical engineer. I have a first-class MEng from the University of Nottingham and completed Harvard’s CS50 in 2020.</p>
+</section>
+
+<section class="stack">
+  <div class="wrap">
+    <h2>What I build with</h2>
+    <dl>
+      <div><dt>AI and LLMs</dt><dd>Anthropic API</dd><dd>OpenAI API</dd><dd>Tool calling</dd><dd>Agents and skills</dd><dd>Prompt engineering</dd></div>
+      <div><dt>Backend and data</dt><dd>Python, Flask</dd><dd>Node.js, Express</dd><dd>Postgres</dd><dd>Airflow</dd><dd>GraphQL, REST</dd></div>
+      <div><dt>Frontend</dt><dd>TypeScript</dd><dd>React</dd><dd>Next.js</dd><dd>Highcharts</dd></div>
+      <div><dt>Infra and tooling</dt><dd>AWS, Docker</dd><dd>Jenkins, Harness</dd><dd>Jest, Cypress</dd><dd>Claude Code, Cursor</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <h2>Code you can read</h2>
+  <p class="sub">My work code is private, so these are smaller things I’ve built outside it.</p>
+  <ul class="projects">
+    <li><a href="https://github.com/benrout/react-tetris"><h3>React Tetris</h3><p>The classic game, built with React components.</p><span>JavaScript</span></a></li>
+    <li><a href="https://github.com/benrout/loan-calculator"><h3>Loan calculator</h3><p>Repayment schedules across several loan products.</p><span>TypeScript</span></a></li>
+    <li><a href="https://github.com/benrout/spellchecker"><h3>Spellchecker</h3><p>Checks whole novels against a 143,091-word hash table.</p><span>C</span></a></li>
+    <li><a href="https://github.com/benrout/dna"><h3>DNA matcher</h3><p>Identifies a person from repeating patterns in their DNA.</p><span>Python</span></a></li>
+  </ul>
+  <p><a href="https://github.com/benrout?tab=repositories">More on GitHub</a></p>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Say hey</h2>
+    <p>LinkedIn is the best way to reach me.</p>
+    <p class="links"><a class="btn" href="https://www.linkedin.com/in/benadamrout">Message me on LinkedIn</a><a href="https://github.com/benrout">GitHub</a><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
