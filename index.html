@@ -98,7 +98,34 @@
 
 <section class="wrap" id="projects">
   <h2>Code you can read</h2>
-  <p class="sub">My work code is private, so these are smaller things I’ve built outside it.</p>
+  <p class="sub">My work code is private, so these are things I’ve built outside it.</p>
+  <div class="featured">
+    <article>
+      <h3><a href="https://github.com/benrout/streamloom">streamloom</a></h3>
+      <p class="big">Agent interfaces that survive a dropped connection.</p>
+      <p>A streaming UI library that keeps each agent run as a numbered log, so the browser picks up exactly where it left off. Approvals work offline and are applied once.</p>
+      <figure>
+        <div class="events" aria-hidden="true"><i>1</i><i>2</i><i>3</i><b>offline</b><i>4</i><i>5</i><i>6</i></div>
+        <figcaption>Nothing lost or repeated across 500 simulated faulty networks.</figcaption>
+      </figure>
+      <p class="made">TypeScript, React</p>
+    </article>
+    <article>
+      <h3><a href="https://github.com/benrout/filing-evals">filing-evals</a></h3>
+      <p class="big">Can AI agents research company filings, and prove it?</p>
+      <p>69 questions on real annual reports. Each answer is checked twice: is it right, and does the evidence it cites show the figures behind it?</p>
+      <figure>
+        <ul class="scores">
+          <li><span>Sonnet 5.6</span><i style="--w:100%"></i><b>100%</b></li>
+          <li><span>Haiku 5.5</span><i style="--w:88%"></i><b>88%</b></li>
+          <li><span>Haiku 4.5</span><i style="--w:72%"></i><b>72%</b></li>
+        </ul>
+        <figcaption>Right with evidence, on the 25 harder questions. One attempt each.</figcaption>
+      </figure>
+      <p class="made">Python, Claude API</p>
+    </article>
+  </div>
+  <h3 class="earlier">Earlier and smaller</h3>
   <ul class="projects">
     <li><a href="https://github.com/benrout/react-tetris"><h3>React Tetris</h3><p>The classic game, built with React components.</p><span>JavaScript</span></a></li>
     <li><a href="https://github.com/benrout/loan-calculator"><h3>Loan calculator</h3><p>Repayment schedules across several loan products.</p><span>TypeScript</span></a></li>
