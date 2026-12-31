@@ -72,16 +72,10 @@ dt{font-size:20px;color:var(--link);margin-bottom:12px}
 dd{padding-block:7px;border-top:1px solid #ffffff2e}
 
 .sub{margin-top:16px;max-width:60ch}
-.year{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 40px;align-items:center;border-top:2px solid var(--rule);padding-top:36px}
-.count{font:500 clamp(64px,8vw,104px)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:10px}
-.year .links{margin-top:14px}
-#days{display:block;width:100%;aspect-ratio:53/7}
-#days rect{fill:var(--edge);transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:transform .35s,fill .35s}
-#days .on{transform:scale(var(--s));fill:var(--c)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.more{border-top:2px solid var(--rule);padding-top:24px}
 footer .wrap{padding-block:clamp(52px,7vw,92px)}
 footer h2+p{margin-top:14px}
 
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.year{grid-template-columns:minmax(0,1fr)}nav div a{font-size:15px}nav div{gap:12px}.jobs article{grid-template-columns:minmax(0,1fr)}.log{padding:18px;min-height:400px}.bar{padding-inline:18px}.qs{padding:0 18px 18px}dl{gap:32px 20px}}
-@media(prefers-reduced-motion:reduce){#days rect{transition:none}html{scroll-behavior:auto}}
+@media(max-width:600px){nav div a{font-size:15px}nav div{gap:12px}.jobs article{grid-template-columns:minmax(0,1fr)}.log{padding:18px;min-height:400px}.bar{padding-inline:18px}.qs{padding:0 18px 18px}dl{gap:32px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
